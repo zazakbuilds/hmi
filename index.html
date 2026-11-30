@@ -200,7 +200,7 @@ function tabStart(){
  if(!tcode)newCode();
  setTab('warn','준비 중…');
  peer=new Peer('sghmi-'+tcode);
- peer.on('open',()=>{setTab('blue','태블릿 코드 '+tcode);toast('아이패드에서 hmi.eunchae13.me/tablet.html 을 열고 '+tcode+' 입력')});
+ peer.on('open',()=>{setTab('blue','태블릿 코드 '+tcode);toast('아이패드에서 '+TABURL+' 을 열고 '+tcode+' 입력')});
  peer.on('connection',c=>{
   c.on('open',()=>{try{if(tconn&&tconn!==c)tconn.close()}catch(e){}tconn=c;tabOk=true;setTab('on','태블릿 연결됨 · '+tcode);toast('태블릿이 연결됐어요');soft()});
   c.on('data',onTab);
@@ -239,6 +239,7 @@ function onCarla(m){
   soft();
  }
 }
+const TABURL=(location.host+location.pathname.replace(/[^/]*$/,'')+'tablet.html').replace(/^www\./,'');
 const tsend=o=>{if(tconn&&tconn.open){tconn.send(o);return true}return false};
 function tabShow(bk,id){tsend({t:'show',bk,id,name:scr(id).name,nonce:Math.random().toString(36).slice(2),src:'screens/'+encodeURIComponent(id)+'.jpg'})}
 function tabBlank(){tsend({t:'blank'})}
@@ -371,7 +372,7 @@ function woz(s){
   <div class="row" style="margin-top:8px"><span class="small mute" style="width:72px">CARLA</span>${carlaOk?`<span class="pill"><span class="dot on"></span><span data-carla-st>${esc(carlaTxt())}</span></span><button class="big" data-act="carla" data-v="rear_end">후방 추돌 만들기</button><button class="big" data-act="carla" data-v="hold">차 세우기</button><button class="big" data-act="carla" data-v="resume">자율주행 재개</button><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-carla-auto ${carlaAuto?'checked':''} style="width:20px;min-height:0">충돌 나면 아이패드에 sg02 자동 표시</label>`:`<span class="small mute">연결 안 됨 · 시뮬레이터 PC에서 <code>python bridge/carla_bridge.py</code> 실행 후 오른쪽 위 <b>CARLA 연결</b></span>`}</div>
   <div class="row" style="margin-top:8px"><span class="small mute" style="width:72px">참가자 말</span>${VOICE.map(([l],i)=>`<button class="big voice" data-act="tvoice" data-v="${i}" ${dis}>${esc(l)}</button>`).join('')}</div>
   ${tabOk?`<div class="live"><div class="lprev">${tabCur?`<img src="screens/${esc(({sg21:'sg20',sg22:'sg20',sg23:'sg20',sg24:'sg20',sg25:'sg07'})[tabCur]||tabCur)}.jpg" alt="">${tapDots.map((t,i)=>t.x==null?'':`<i class="${t.h?'b':''}" style="left:${t.x*100}%;top:${t.y*100}%;opacity:${(i+1)/tapDots.length}"></i>`).join('')}`:'<span>빈 화면</span>'}</div>
-   <ol class="feed">${feed.length?feed.map((f,i)=>`<li class="${i===0?'new':''}"><span class="mute tm">${(d=>pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()))(new Date(f.at))}</span>${FEEDTXT(f)}</li>`).join(''):'<li class="mute">참가자가 화면을 누르면 여기에 바로 떠요</li>'}</ol></div>`:`<div class="pair"><b>아이패드 연결</b> · 오른쪽 위 <b>태블릿 연결</b>을 누른 뒤, 아이패드에서 <b>hmi.eunchae13.me/tablet.html</b> 을 열고 ${tcode?`코드 <b class="code">${esc(tcode)}</b>`:'콘솔에 뜬 6자리 코드'}를 입력하세요.</div>`}
+   <ol class="feed">${feed.length?feed.map((f,i)=>`<li class="${i===0?'new':''}"><span class="mute tm">${(d=>pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()))(new Date(f.at))}</span>${FEEDTXT(f)}</li>`).join(''):'<li class="mute">참가자가 화면을 누르면 여기에 바로 떠요</li>'}</ol></div>`:`<div class="pair"><b>아이패드 연결</b> · 오른쪽 위 <b>태블릿 연결</b>을 누른 뒤, 아이패드에서 <b>${esc(TABURL)}</b> 을 열고 ${tcode?`코드 <b class="code">${esc(tcode)}</b>`:'콘솔에 뜬 6자리 코드'}를 입력하세요.</div>`}
   <p class="small mute" style="margin:10px 0 0">${cb?'참가자가 화면 버튼을 누르면 태블릿이 알아서 다음 화면으로 넘어가고, 전환·반응 시간·누른 버튼이 자동으로 기록돼요. 참가자가 말하면 들은 내용을 위에서 골라 주세요. 태블릿에 음성 인식 화면이 뜨고 그 서비스로 이어져요.':'블록을 시작하면 쓸 수 있어요.'}</p></section>`;
 }
 function vActive(s){
@@ -391,7 +392,7 @@ function vActive(s){
    ${survHtml(s,bk)}</section>`}).join('');
  const nd=blocks.filter(bk=>!blockDone(s,bk)).length;
  return `<section class="card"><div class="bh"><h2>${esc(s.pid)} <span class="mute small">${esc(s._id)}</span></h2><span class="timer" data-since="${esc(s.startedAt)}">0:00</span><button data-act="leave">목록으로</button></div>
-  <p class="small" style="margin:0 0 6px">${tabOk?'<b style="color:var(--blue)">태블릿 연결됨</b> · 화면 표시를 누르면 아이패드에 뜨고, 참가자가 터치하면 반응 시간과 위치가 자동으로 기록돼요.':'<b>태블릿 미연결</b> · 오른쪽 위 <b>태블릿 연결</b>을 누르고 아이패드에서 hmi.eunchae13.me/tablet.html 을 여세요. 연결 없이도 수동 기록은 돼요.'}</p><p class="small mute">단축키: <span class="kbd">N</span> 다음 화면 표시 · <span class="kbd">Space</span> 현재 화면 반응 기록 (입력칸 밖에서). 반응 시간은 '화면 표시'부터 '반응'까지예요.</p></section>
+  <p class="small" style="margin:0 0 6px">${tabOk?'<b style="color:var(--blue)">태블릿 연결됨</b> · 화면 표시를 누르면 아이패드에 뜨고, 참가자가 터치하면 반응 시간과 위치가 자동으로 기록돼요.':'<b>태블릿 미연결</b> · 오른쪽 위 <b>태블릿 연결</b>을 누르고 아이패드에서 '+esc(TABURL)+' 을 여세요. 연결 없이도 수동 기록은 돼요.'}</p><p class="small mute">단축키: <span class="kbd">N</span> 다음 화면 표시 · <span class="kbd">Space</span> 현재 화면 반응 기록 (입력칸 밖에서). 반응 시간은 '화면 표시'부터 '반응'까지예요.</p></section>
  ${woz(s)}
  ${html}
  <section class="card"><h3>세션 메모</h3><textarea data-note style="font-family:inherit;font-size:15px" placeholder="사후 인터뷰 요약, 특이사항">${esc(s.note||'')}</textarea></section>
