@@ -102,14 +102,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:1
 @media(max-width:900px){.app{grid-template-columns:1fr;padding:12px}.rail{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:8px;align-items:center}.brand{padding:0 8px;flex:none}.brand span,.rail .foot{display:none}.nav{display:flex;gap:2px}.nav a{flex:none}.hero,.grid2{grid-template-columns:1fr}.scr{grid-template-columns:1fr 1fr}.scr .ctl{grid-column:1/-1}}
 @media(max-width:600px){.app{padding:8px;gap:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-
-#hmiPreview .stage{perspective:1200px;display:grid;place-items:center;padding:clamp(12px,4vw,52px);background:radial-gradient(ellipse at 50% 30%,#334b63,#101b2b 80%);border-radius:18px;overflow:hidden}
-#hmiPreview .device{width:min(92%,860px);aspect-ratio:10 / 7;position:relative;border:clamp(5px,.7vw,10px) solid #202935;border-radius:15px;background:#070c12;box-shadow:2px 3px #536174,4px 6px #283447,6px 9px #121923,0 22px 34px #0008;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
-#hmiPreview iframe{display:block;width:100%;height:100%;border:0;border-radius:7px}
-#hmiGrip{position:absolute;inset:0;cursor:grab;touch-action:none}
-#hmiGrip:active{cursor:grabbing}
-#hmiPreview .row{margin-bottom:12px}
-#hmiPreview .row a{margin-left:auto;color:var(--blue)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -118,7 +110,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:1
     <div class="brand"><b>Safe Guard HMI</b><span>실험 운영 콘솔</span></div>
     <nav class="nav">
       <a href="#overview" data-v="overview">개요</a>
-      <a href="#preview" data-v="preview">3D HMI</a>
       <a href="#participants" data-v="participants">참가자</a>
       <a href="#run" data-v="run">세션 진행</a>
       <a href="#records" data-v="records">기록</a>
@@ -135,17 +126,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:1
       <button class="pill" id="tabBtn" type="button"><span class="dot" id="tabDot"></span><span id="tabTxt">태블릿 연결</span></button>
       <button class="pill" id="fsBtn" type="button"><span class="dot" id="fsDot"></span><span id="fsTxt">PC 폴더 연결</span></button>
     </div>
-    <section id="hmiPreview" class="card" hidden>
-      <div class="row"><button id="hmiTouch" class="chip on" aria-pressed="true">화면 조작</button>
-        <button id="hmiOrbit" class="chip" aria-pressed="false">3D 회전</button>
-        <button id="hmiFront" class="chip">정면 복귀</button>
-        <a href="https://www.figma.com/proto/IdymAtNhkyzjIusHjH6SX4/Safe-Guard-HMI?node-id=2113-9&amp;scaling=scale-down&amp;starting-point-node-id=2113%3A9" target="_blank" rel="noopener">Figma에서 열기 ↗</a></div>
-      <div class="stage"><div class="device">
-        <iframe id="hmiFrame" title="Safe Guard HMI 프로토타입" data-src="https://embed.figma.com/proto/IdymAtNhkyzjIusHjH6SX4/Safe-Guard-HMI?node-id=2113-9&amp;starting-point-node-id=2113%3A9&amp;scaling=scale-down&amp;embed-host=share&amp;hide-ui=1" allowfullscreen></iframe>
-        <div id="hmiGrip" tabindex="0" role="group" aria-label="태블릿 시점 조절" aria-describedby="hmiHint" hidden></div>
-      </div></div>
-      <p id="hmiHint" class="small mute" aria-live="polite">화면 안의 버튼을 눌러 프로토타입을 조작하세요.</p>
-    </section>
     <div id="main"></div>
   </main>
 </div>
@@ -161,7 +141,7 @@ const nowI=()=>new Date().toISOString();
 const fmtT=ms=>{if(!(ms>=0))return '—';const s=Math.floor(ms/1000);return (s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
 const fmtD=iso=>{if(!iso)return '—';const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const fmtRT=ms=>ms>=0?(ms/1000).toFixed(2)+'초':'—';
-const TITLES={preview:'3D HMI',overview:'개요',participants:'참가자',run:'세션 진행',records:'기록',setup:'실험 설정'};
+const TITLES={overview:'개요',participants:'참가자',run:'세션 진행',records:'기록',setup:'실험 설정'};
 const STOPS=['참가자 요청 (철회)','멀미·불편 호소','기술 문제','기타'];
 const MARKS=['멀미·불편','기술 문제','참가자 발화','연구자 개입'];
 const DEF={title:'Safe Guard HMI 사용자 반응 실험',irb:'',period:'',target:24,
@@ -449,54 +429,13 @@ function vSetup(){
  <section class="card row"><button class="pri" data-act="saveCfg">설정 저장</button><span class="mute small">진행 중인 세션에도 화면 이름·설문 변경이 바로 반영돼요.</span></section>`;
 }
 
-const preview = $('#hmiPreview');
-const frame = $('#hmiFrame');
-const grip = $('#hmiGrip');
-let pitch = 0, yaw = 0, drag = null;
-function setPose(x, y) {
-  pitch = Math.max(-28, Math.min(28, x));
-  yaw = Math.max(-42, Math.min(42, y));
-  preview.style.setProperty('--pitch', pitch + 'deg');
-  preview.style.setProperty('--yaw', yaw + 'deg');
-}
-function rotateMode(on) {
-  drag = null;
-  grip.hidden = !on;
-  frame.inert = on;
-  for (const [button, pressed] of [[$('#hmiOrbit'), on], [$('#hmiTouch'), !on]]) {
-    button.classList.toggle('on', pressed);
-    button.setAttribute('aria-pressed', String(pressed));
-  }
-  $('#hmiHint').textContent = on ? '태블릿을 드래그하거나 방향키를 눌러 시점을 바꾸세요.' : '화면 안의 버튼을 눌러 프로토타입을 조작하세요.';
-  if (on) grip.focus();
-}
-$('#hmiTouch').onclick = () => rotateMode(false);
-$('#hmiOrbit').onclick = () => rotateMode(true);
-$('#hmiFront').onclick = () => { setPose(0, 0); rotateMode(false); };
-grip.onpointerdown = e => {
-  if (e.button !== 0 || drag) return;
-  grip.setPointerCapture(e.pointerId);
-  drag = {id:e.pointerId, x:e.clientX, y:e.clientY, pitch, yaw};
-};
-grip.onpointermove = e => {
-  if (drag?.id === e.pointerId) setPose(drag.pitch - (e.clientY-drag.y)*.2, drag.yaw + (e.clientX-drag.x)*.2);
-};
-grip.onlostpointercapture = () => { drag = null; };
-grip.onkeydown = e => {
-  const delta = {ArrowUp:[5,0], ArrowDown:[-5,0], ArrowLeft:[0,-5], ArrowRight:[0,5]}[e.key];
-  if (delta) { e.preventDefault(); setPose(pitch + delta[0], yaw + delta[1]); }
-};
-
 /* ---------- render ---------- */
 const busy=()=>{const a=document.activeElement;return a&&$('#main').contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)};
 function soft(){if(busy())pending=true;else render()}
 function render(){
  const sy=scrollY;
  $('#ttl').textContent=TITLES[view];
- preview.hidden = view !== 'preview';
- if (!preview.hidden && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
- $('#main').hidden = !preview.hidden;
- if (preview.hidden) $('#main').innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">${({overview:vOverview,participants:vParticipants,run:vRun,records:vRecords,setup:vSetup})[view]()}</div>`;
+ $('#main').innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">${({overview:vOverview,participants:vParticipants,run:vRun,records:vRecords,setup:vSetup})[view]()}</div>`;
  $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
  const live=S.filter(s=>s.status==='진행중');
  const lp=$('#livePill');lp.hidden=!live.length;if(live.length)lp.innerHTML=`<span class="dot blue"></span>진행 중 ${live.map(s=>esc(s.pid)).join(', ')}`;
