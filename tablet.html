@@ -67,6 +67,55 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Pretendard
 html[lang=zh] #frame{font-family:"Noto Sans SC",Inter,sans-serif}
 html[lang=ko] #frame{font-family:Pretendard,Inter,sans-serif}
 @media (prefers-reduced-motion:reduce){.wave i,.dots i,.spin,.mic{animation:none}}
+.layer:not(.on){pointer-events:none}
+.layer.on{z-index:1}
+#press,#wait{z-index:2}
+#wait{pointer-events:none}
+.sedan{position:absolute;left:41.5%;top:27%;width:54.6%;height:58%;touch-action:none;cursor:grab;border-radius:6%;outline-offset:-4px}
+.sedan:active{cursor:grabbing}
+
+/* The driving screen uses live text at every language and display scale. */
+.drive-screen{position:absolute;inset:0;overflow:hidden;border:1px solid #526779;border-radius:calc(var(--u)*52);background:linear-gradient(145deg,#193550,#102238);font-family:Pretendard,Inter,system-ui,sans-serif;line-height:1.25}
+.drive-header,.drive-body,.drive-footer{position:absolute;left:2.45%;right:2.45%;border-radius:calc(var(--u)*40)}
+.drive-header{top:3%;height:8%;background:#182f49;border:1px solid #314c66;display:flex;align-items:center;justify-content:space-between;padding:0 1.4%}
+.drive-brand,.drive-status{display:flex;align-items:center;gap:calc(var(--u)*20);white-space:nowrap}
+.drive-brand{font-size:calc(var(--u)*44);font-weight:750;color:#f5faff}
+.drive-shield,.drive-icon{display:block;flex:none;background-image:url(screens/sg01.jpg);background-size:calc(var(--u)*2290) calc(var(--u)*1600)}
+.drive-shield{width:calc(var(--u)*75);height:calc(var(--u)*75);border-radius:28%;background-position:calc(var(--u)*-84) calc(var(--u)*-73)}
+.drive-status{color:#c5ddf5;font-size:calc(var(--u)*36);font-weight:600;gap:calc(var(--u)*14)}
+.drive-status::after{content:"";width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:50%;background:#77d8c0}
+.drive-body{top:13.6%;bottom:13.7%;border:1px solid #2c465e;background:#142a41}
+.drive-copy{position:absolute;left:3.7%;top:30%;width:40%;color:#f7fdfe}
+.drive-icon{width:calc(var(--u)*115);height:calc(var(--u)*115);border-radius:29%;background-position:calc(var(--u)*-138) calc(var(--u)*-572)}
+.drive-title{font-size:calc(var(--u)*98);line-height:1.15;font-weight:750;letter-spacing:-.035em;margin:calc(var(--u)*32) 0;word-break:keep-all}
+.drive-distance{font-size:calc(var(--u)*39);font-weight:500;color:#bcd2e8}
+.drive-footer{top:89.1%;height:7.9%;border:1px solid #eff7ff;background:linear-gradient(165deg,#e8edf2,#c9d7e5);display:flex;align-items:center;padding:0 1.9%;color:#41566c;font-size:calc(var(--u)*34)}
+.speech-controls{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*38);padding:4%;border-radius:calc(var(--u)*36);background:#edf4fc;color:#263c50;text-align:center;font-size:calc(var(--u)*40)}
+.speech-controls button{font:inherit;font-weight:700;padding:.6em 1.2em;border:0;border-radius:1em;background:#244966;color:white;cursor:pointer}
+.speak-hit{position:absolute;z-index:1;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.speak-hit:focus-visible{outline:3px solid #3182f6;outline-offset:-4px}
+.speech-controls button[hidden]{display:none}
+[data-say]{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.tx{font-family:Pretendard,"Noto Sans SC",system-ui,sans-serif;line-height:1.18}
+
+#speechSetup{width:min(100%,448px);text-align:center}
+.prep-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prep-action{appearance:none;min-width:0;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #dce4ec;background:#fff;color:#20374d;border-radius:16px;min-height:60px;text-align:start;font:650 15px/1.3 Pretendard,-apple-system,sans-serif;cursor:pointer}
+.prep-symbol{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#edf4ff;color:#346bab}
+.prep-label{flex:1;word-break:keep-all}
+.prep-state{width:7px;height:7px;flex:none;border:solid #718397;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:3px}
+.prep-action:focus-visible{outline:3px solid #4e8bed;outline-offset:3px}
+@media(hover:hover){.prep-action:enabled:hover{background:#f6f9fd;border-color:#aabdd2}}
+.prep-action:enabled:active{background:#eaf1fa}
+.prep-action:disabled{opacity:1;cursor:default}
+.prep-action[data-state=ready]{background:#f4faf7;border-color:#cbe3d7;color:#285a44}
+.prep-action[data-state=ready] .prep-symbol{background:#dff2e7;color:#26734d}
+.prep-action[data-state=ready] .prep-state{height:11px;width:6px;border-color:#288359;border-width:0 2px 2px 0}
+.prep-action[aria-busy=true] .prep-state{width:13px;height:13px;border:2px solid #c6d8ed;border-top-color:#346bab;border-radius:50%;animation:prep-turn .8s linear infinite}
+@keyframes prep-turn{to{transform:rotate(405deg)}}
+@media(prefers-reduced-motion:reduce){.prep-action[aria-busy=true] .prep-state{animation:none}}
+#setupMsg:not(:empty){margin-top:8px;color:#9a422b;font-size:14px}
+@media(max-width:430px){.prep-action{gap:7px;padding:9px;font-size:14px}.prep-symbol{width:30px;height:32px}.prep-actions{gap:7px}}
 </style></head><body>
 <div id="pair">
   <h1>Safe Guard HMI</h1>
@@ -75,10 +124,11 @@ html[lang=ko] #frame{font-family:Pretendard,Inter,sans-serif}
   <button id="go"></button>
   <div id="msg"></div>
   <button id="demo"></button>
-  <div id="lsw"><span id="pLang"></span><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ko">한국어</button></div>
+  <div id="lsw"><span id="pLang"></span><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button></div>
+  <div id="speechSetup" hidden><div class="prep-actions"><button type="button" id="prepModel" class="prep-action"><span class="prep-symbol"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><span class="prep-label"></span><span class="prep-state" aria-hidden="true"></span></button><button type="button" id="prepMic" class="prep-action"><span class="prep-symbol"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-3 0h6"/></svg></span><span class="prep-label"></span><span class="prep-state" aria-hidden="true"></span></button></div><p id="setupMsg" role="status"></p></div>
   <p style="font-size:13px" id="pFoot"></p>
 </div>
-<div id="lang"><div class="box"><div class="logo"><i>🛡</i>Safe Guard</div><h2>请选择语言 · Choose your language<br>언어를 선택하세요</h2>
+<div id="lang"><div class="box"><div class="logo"><i>🛡</i>Safe Guard</div><h2>언어를 선택하세요</h2>
  <div class="opts"><button data-lang="zh">中文<span>Chinese</span></button><button data-lang="en">English<span>英语 · 영어</span></button><button data-lang="ko">한국어<span>Korean</span></button></div></div></div>
 <div id="stage"><div id="frame"><div class="layer" id="L0"></div><div class="layer" id="L1"></div><div id="press"></div><div id="wait">대기 중</div></div></div>
 <div id="st"></div>
@@ -89,7 +139,7 @@ html[lang=ko] #frame{font-family:Pretendard,Inter,sans-serif}
 const $=s=>document.querySelector(s);
 const W=2290,H=1600;
 const I18=window.SG_I18N||{tr:{},screens:{}};
-let lang='en';try{const l0=localStorage.getItem('sghmi.tab.lang');if(['en','ko','zh'].includes(l0))lang=l0}catch(e){}
+let lang='ko';
 const UI={wait:{en:'Please wait',ko:'잠시 기다려 주세요',zh:'请稍候'},sec:{en:'sec',ko:'초',zh:'秒'},
  proc:{en:'Processing…',ko:'처리하고 있어요…',zh:'正在处理…'},procSub:{en:'Finding the right service for you.',ko:'알맞은 서비스를 찾고 있어요.',zh:'正在为您寻找合适的服务。'},
  procBody:{en:'Processing your request…',ko:'요청을 처리하고 있어요…',zh:'正在处理您的请求…'},sorry:{en:'Sorry, I didn’t catch that.',ko:'죄송해요, 잘 못 들었어요.',zh:'抱歉，我没听清。'}};
@@ -115,15 +165,19 @@ const SAY={sg08:{en:'Call 119.',ko:'119 불러 주세요.',zh:'请拨打 119。'
 /* ---------- 화면 정의 ----------
    좌표는 2290×1600 디자인 픽셀. hot: [이름, x0,y0,x1,y1, 이동]
    이동: 화면 ID · 'back'(이전 화면) · 'speak'(음성 듣기) · 'cancel'(119 카운트다운 취소) · 'zoom' 등 */
-const CANCEL=['I\'m okay, cancel',1571,1349,2173,1456,'cancel'];
+const CANCEL=['I\'m okay, cancel',1305,1351,1706,1454,'cancel'];
+const CALL=['Call 119',1746,1351,2170,1454,'sg26'];
+/* 자동 119를 취소한 뒤(cxl)에는 아래 띠가 'Automatic 119 cancelled'로 바뀌고 버튼은 Call 119 하나만 남아요 */
+const CALLC=['Call 119',1689,1329,2165,1430,'sg26'];
+const TILES4=['Surround view tile',974,515,2173,1064,'sg18'];
 const SPEAK=['Tap to speak',80,1429,2210,1552,'speak'];
 const ENDCALL=['End call',1797,1437,2203,1541,'sg13'];
 const TILES=['Surround view tile',116,516,2176,1220,'sg18'];
 const CD=new Set(['sg02','sg20','sg21','sg22','sg23','sg24']);
 const S={
  sg01:{img:'sg01'},
- sg02:{img:'sg02',cd:1,hot:[CANCEL]},
- sg03:{img:'sg03',cd:1,hot:[CANCEL]},
+ sg02:{img:'sg02',cd:1,hot:[CANCEL,CALL]},
+ sg03:{img:'sg03',cd:1,hot:[['Yes, I’m injured — call 119',147,977,1253,1078,'sg26'],['No, I’m not injured',147,1100,1253,1204,'sg06'],CANCEL,CALL],voice:{yes:'sg26',no:'sg06'}},
  sg04:{img:'sg04',hot:[['Yes',140,1165,495,1269,'sg01'],['No',527,1165,884,1269,'sg05']],voice:{yes:'sg01',no:'sg05'}},
  sg05:{img:'sg05',hot:[SPEAK,TILES]},
  sg06:{img:'sg06',hot:[['Call 119',80,413,763,813,'via:sg08'],['Contact my insurer',804,413,1482,813,'via:sg09'],['Call the police',1523,413,2205,813,'via:sg11'],['Customer support',80,904,2205,1040,'via:sg12'],SPEAK]},
@@ -140,11 +194,15 @@ const S={
  sg17:{img:'sg17',hot:[ENDCALL]},
  sg18:{img:'sg18',surround:4,hot:[['Back',92,1432,320,1540,'back'],['Zoom in',1650,1432,1745,1540,'sg19'],['Camera view',92,252,2200,1380,'sg19']]},
  sg19:{img:'sg19',surround:1,hot:[['Back',92,1432,320,1540,'sg18'],['Zoom out',1528,1432,1612,1540,'sg18']]},
- sg20:{img:'sg20',cd:1,hot:[CANCEL]},sg21:{img:'sg20',cd:1,hot:[CANCEL]},sg22:{img:'sg20',cd:1,hot:[CANCEL]},
- sg23:{img:'sg20',cd:1,hot:[CANCEL]},sg24:{img:'sg20',cd:1,hot:[CANCEL]},
- sg25:{img:'sg07',proc:1}
+ sg25:{img:'sg07',proc:1},
+ sg26:{img:'sg26',hot:[ENDCALL]}
 };
+/* sg20~24: 사고 여부 확인 (카운트다운 100초 이하 구간마다 하나씩, 화면은 같음) */
+for(const k of ['sg20','sg21','sg22','sg23','sg24'])S[k]={img:'sg20',cd:1,hot:[['Yes, an accident',140,962,842,1062,'sg03'],['No accident',140,1086,842,1190,'sg04'],TILES4,CANCEL,CALL],voice:{yes:'sg03',no:'sg04'}};
 const CD_TOTAL=120;
+let cxl=false;
+const imgOf=id=>S[id].img+(cxl&&S[id].cd?'c':'');
+const hotOf=id=>{const h=S[id].hot||[];return cxl&&S[id].cd?h.filter(x=>x!==CANCEL&&x!==CALL).concat([CALLC]):h};
 const band=r=>r>100?'sg02':r>80?'sg20':r>60?'sg21':r>40?'sg22':r>20?'sg23':'sg24';
 
 /* ---------- 상태 ---------- */
@@ -160,13 +218,174 @@ function fit(){const f=$('#frame');f.style.setProperty('--u',(f.getBoundingClien
 addEventListener('resize',fit);
 
 /* ---------- 오버레이: 화면 위에 움직이는 요소 ---------- */
+const speechConstructor=window.SpeechRecognition||window.webkitSpeechRecognition;
+const speechAPI=speechConstructor && 'processLocally' in speechConstructor.prototype && typeof speechConstructor.available==='function' ? speechConstructor : null;
+let recognizer=null;
+const speechCopy={
+ ko:['마이크 켜기','듣는 중…','다시 말하기','이 브라우저는 음성 인식을 지원하지 않아요. 아래 버튼으로 돌아가세요.','마이크 사용을 허용한 뒤 다시 시도하세요.','인식하지 못했어요. 다시 말해 주세요.','태블릿에서 음성을 인식해요. 예: “보험사에 연결해 줘”','음성 서비스에 연결할 수 없어요. 연결을 확인하고 다시 시도하세요.'],
+ en:['Enable microphone','Listening…','Try again','Speech recognition is unavailable here. Use the back button below.','Allow microphone access and try again.','Command unclear. Please try again.','Speech is recognized on this device. Try “Contact my insurer”.','Speech service unavailable. Check your connection and retry.'],
+ zh:['开启麦克风','正在聆听…','重试','此浏览器不支持语音识别。请点击下方按钮返回。','请允许使用麦克风后重试。','未识别指令，请重试。','语音在本机识别。试试说“联系保险公司”。','无法连接语音服务，请检查网络后重试。']
+};
+const audioEngine=window.AudioContext||window.webkitAudioContext;
+const localAudio=Boolean(audioEngine && window.MediaRecorder && navigator.mediaDevices?.getUserMedia && window.Worker);
+const preferWorker=!speechAPI || /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const setupCopy={
+ ko:['음성 모델 준비','모델 준비 중…','음성 모델 준비됨','모델을 준비하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.','마이크 권한 확인','마이크 사용 가능','말씀하세요…','음성을 확인하고 있어요…'],
+ en:['Prepare speech model','Preparing model…','Speech model ready','Model unavailable. Check your connection and retry.','Check microphone access','Microphone available','Speak now…','Recognizing speech…'],
+ zh:['准备语音模型','正在准备模型…','语音模型已就绪','模型加载失败。请检查网络并重试。','检查麦克风权限','麦克风可用','请说话…','正在识别…']
+};
+let worker, serial=0, readyModel=false,checkingModel=false, micChecked=false,checkingMic=false;
+const jobs=new Map();
+function resetWorker(){
+ worker?.terminate();worker=null;readyModel=false;
+ for(const job of jobs.values()){clearTimeout(job.timer);job.reject(new Error('worker unavailable'));}
+ jobs.clear();updateSpeechSetup();
+}
+function askWorker(samples){
+ if(!worker){
+  worker=new Worker('./tablet-asr-worker.js',{type:'module'});
+  worker.onerror=resetWorker;
+  worker.onmessage=({data})=>{const job=jobs.get(data.id);if(!job)return;
+   clearTimeout(job.timer);jobs.delete(data.id);
+   if(data.error)job.reject(new Error(data.error));else{readyModel=true;job.resolve(data.text||'');}
+  };
+ }
+ const id=++serial;
+ return new Promise((resolve,reject)=>{
+  jobs.set(id,{resolve,reject,timer:setTimeout(resetWorker,180000)});
+  worker.postMessage({id,samples,language:{en:'english',ko:'korean',zh:'chinese'}[lang]},samples?[samples.buffer]:[]);
+ });
+}
+function updateSpeechSetup(){
+ const labels=setupCopy[lang];
+ $('#speechSetup').hidden=!localAudio;
+ $('#prepModel').dataset.state=readyModel?'ready':'idle';$('#prepModel').setAttribute('aria-busy',String(checkingModel));
+ $('#prepModel .prep-label').textContent=labels[readyModel?2:checkingModel?1:0];$('#prepModel').disabled=readyModel||checkingModel;
+ $('#prepMic').dataset.state=micChecked?'ready':'idle';$('#prepMic').disabled=checkingMic;$('#prepMic').setAttribute('aria-busy',String(checkingMic));
+ $('#prepMic .prep-label').textContent=checkingMic?{ko:'권한 확인 중…',en:'Checking access…',zh:'正在检查权限…'}[lang]:labels[micChecked?5:4];
+}
+$('#prepModel').onclick=async()=>{
+ checkingModel=true;updateSpeechSetup();$('#setupMsg').textContent='';
+ try{await askWorker();}catch{$('#setupMsg').textContent=setupCopy[lang][3];}
+ finally{checkingModel=false;updateSpeechSetup();}
+};
+$('#prepMic').onclick=async()=>{
+ checkingMic=true;micChecked=false;updateSpeechSetup();
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());micChecked=true;$('#setupMsg').textContent='';}
+ catch{$('#setupMsg').textContent=speechCopy[lang][4];}
+ checkingMic=false;updateSpeechSetup();
+};
+async function startTabletCapture(button){
+ const status=button.parentElement.querySelector('[role=status]'),copy=speechCopy[lang],labels=setupCopy[lang];
+ let stream,recorder,ctx,tick,chunks=[],cancelled=false;
+ function release(){
+  clearInterval(tick);if(recorder?.state==='recording')recorder.stop();
+  stream?.getTracks().forEach(t=>t.stop());
+ }
+ const session={abort(){cancelled=true;release();if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});chunks=[];}};
+ recognizer=session;button.hidden=true;status.textContent=labels[6];
+ function fail(msg){if(recognizer!==session)return;stopRecognition();button.hidden=false;button.disabled=false;button.textContent=copy[2];status.textContent=msg;}
+ try{
+  ctx=new audioEngine();const resume=ctx.resume();
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true}});
+  if(cancelled){release();return;}await resume;if(cancelled)return;
+  const loading=askWorker().then(()=>true,()=>false);
+  const source=ctx.createMediaStreamSource(stream),meter=ctx.createAnalyser();meter.fftSize=1024;source.connect(meter);
+  const levels=new Float32Array(meter.fftSize);
+  recorder=new MediaRecorder(stream);
+  const start=performance.now();let lastSound=start,voiced=0;
+  recorder.ondataavailable=e=>{if(!cancelled&&e.data.size)chunks.push(e.data);};
+  recorder.onerror=()=>fail(copy[4]);
+  recorder.onstop=async()=>{
+   release();if(cancelled)return;
+   if(voiced<3){fail(copy[5]);return;}
+   status.textContent=labels[7];
+   try{
+    const blob=new Blob(chunks,{type:recorder.mimeType});chunks=[];
+    const audio=await ctx.decodeAudioData(await blob.arrayBuffer());
+    if(cancelled)return;
+    const offline=new OfflineAudioContext(1,Math.ceil(audio.duration*16000),16000);
+    const input=offline.createBufferSource();input.buffer=audio;input.connect(offline.destination);input.start();
+    const mono=await offline.startRendering();
+    if(!await loading)throw Error('model');
+    if(cancelled)return;
+    const spoken=await askWorker(mono.getChannelData(0).slice());
+    if(cancelled)return;
+    const target=speechTarget(spoken);
+    if(!target){fail(spoken?spoken+' · '+copy[5]:copy[5]);return;}
+    stopRecognition();pendingVoice={text:spoken};processing(target,'voice',target);
+   }catch{fail(labels[3]);}
+  };
+  recorder.start();
+  tick=setInterval(()=>{
+   meter.getFloatTimeDomainData(levels);let energy=0;for(const v of levels)energy+=v*v;
+   const now=performance.now();if(Math.sqrt(energy/levels.length)>.013){voiced++;lastSound=now;}
+   if((voiced>=3&&now-lastSound>1100)||now-start>10000)release();
+  },80);
+ }catch{fail(copy[4]);}
+}
+
+function speechTarget(raw){
+ const phrase=raw.toLowerCase().trim();
+ if(/하지\s*마|말아|말고|싫|필요\s*없|안\s*(해|돼|불러)|don't|do not|\bnot\b|不要|不用|别/.test(phrase))return null;
+ const commands=[
+  ['sg08',/119|일일구|일일일구|구급|응급차|ambulance|emergency services|救护/],
+  ['sg09',/보험|insur|保险/],['sg11',/경찰|112|police|报警|警察/],
+  ['sg12',/고객\s*(센터|지원)|상담원|customer (support|service)|客服/],
+  ['sg14',/내리(고|게)|내려\s*줘|하차|get out|exit the (car|vehicle)|下车/]
+ ];
+ const matches=commands.filter(([,pattern])=>pattern.test(phrase));
+ return matches.length===1?matches[0][0]:null;
+}
+function stopRecognition(){
+ const old=recognizer;recognizer=null;
+ if(old){old.onresult=old.onerror=old.onend=old.onstart=null;try{old.abort()}catch{}}
+}
+async function startRecognition(button){
+ if(cur!=='sg07'||recognizer)return;
+ if(localAudio&&(preferWorker||readyModel))return startTabletCapture(button);
+ if(!speechAPI)return;
+ const copy=speechCopy[lang],status=button.parentElement.querySelector('[role=status]');
+ const rec=new speechAPI();recognizer=rec;rec.processLocally=true;rec.lang={ko:'ko-KR',zh:'zh-CN',en:'en-US'}[lang];
+ rec.interimResults=true;rec.continuous=false;button.hidden=true;button.disabled=true;status.textContent=copy[1];
+ function retry(message){stopRecognition();button.hidden=false;button.disabled=false;button.textContent=copy[2];status.textContent=message;}
+ rec.onstart=()=>{button.textContent=copy[1];status.textContent='…';};
+ rec.onresult=e=>{
+  if(recognizer!==rec||cur!=='sg07')return;
+  const result=e.results[e.resultIndex],spoken=result[0].transcript.trim();
+  status.textContent=spoken;
+  if(!result.isFinal)return;
+  const target=speechTarget(spoken);
+  if(!target){retry(copy[5]);return;}
+  stopRecognition();pendingVoice={text:spoken};processing(target,'voice',target);
+ };
+ rec.onerror=e=>retry(copy[['not-allowed','service-not-allowed','audio-capture'].includes(e.error)?4:e.error==='network'?7:5]);
+ rec.onend=()=>{if(recognizer===rec)retry(copy[5]);};
+ try{
+  const options={langs:[rec.lang],processLocally:true};
+  const available=await speechAPI.available(options);
+  if(recognizer!==rec||!button.isConnected)return;
+  if(available==='available'){rec.start();return;}
+  if(available==='unavailable'||typeof speechAPI.install!=='function'){retry(copy[3]);return;}
+  if(!button.dataset.install){
+    retry({ko:'기기에서 인식하려면 언어팩이 필요해요.',en:'On-device recognition needs a language pack.',zh:'本地识别需要语言包。'}[lang]);
+    button.dataset.install='1';button.textContent={ko:'언어팩 설치',en:'Install language pack',zh:'安装语言包'}[lang];return;
+  }
+  delete button.dataset.install;
+  const installed=await speechAPI.install(options);
+  if(recognizer===rec){if(installed)rec.start();else retry(copy[7]);}
+ }catch{if(recognizer===rec)retry(copy[7]);}
+}
+
 function overlays(id){
  const s=S[id];let h=textBoxes(id);
- if(s.cd){h+=`<div class="ov" data-bx="${[92,1372,500,1528]}" style="${box(92,1372,500,1528)};background:#edf4fc;align-items:flex-end;padding:0 0 ${u(22)} ${u(10)};gap:${u(30)}"><span data-cd style="font:800 ${u(158)}/.78 Inter,sans-serif;color:#152b42;letter-spacing:${u(-4)};font-variant-numeric:tabular-nums">${cdLeft()}</span><span style="font:700 ${u(40)}/1 Inter,sans-serif;color:#4d6580">${ui('sec')}</span></div>`}
+ const speak=s.hot?.find(hit=>hit[5]==='speak');
+ if(speak)h+=`<button type="button" class="speak-hit" data-speak aria-label="${esc(tr(speak[0]))}" style="${box(...speak.slice(1,5))}"></button>`;
+ if(s.cd&&!cxl){h+=`<div class="ov" data-bx="${[92,1372,500,1528]}" style="${box(92,1372,500,1528)};background:#edf4fc;align-items:flex-end;padding:0 0 ${u(22)} ${u(10)};gap:${u(30)}"><span data-cd style="font:800 ${u(158)}/.78 Inter,sans-serif;color:#152b42;letter-spacing:${u(-4)};font-variant-numeric:tabular-nums">${cdLeft()}</span><span style="font:700 ${u(40)}/1 Inter,sans-serif;color:#4d6580">${ui('sec')}</span></div>`}
  if(s.listen||s.proc){
   h+=`<div class="ov ${s.proc?'dots':'wave'}${s.listen?' idle':''}" data-wave data-bx="${[880,724,1410,934]}" style="${box(880,724,1410,934)};background:#edf4fc">${s.proc?'<i></i><i></i><i></i>':[.35,.55,.8,.62,1,.9,1,.7,.85,.5,.3].map((k,i)=>`<i style="height:${u(Math.round(190*k))};animation-delay:${(i%4)*.12}s"></i>`).join('')}</div>`;
   h+=`<div class="ov" data-bx="${[330,946,1960,1046]}" style="${box(330,946,1960,1046)};background:#edf4fc;justify-content:center"><span data-say style="font:800 ${u(62)}/1 Inter,sans-serif;color:#152b42;letter-spacing:${u(-1)}">${s.proc&&pendingVoice?`“${esc(pendingVoice.text)}”`:'…'}</span></div>`;
-  if(s.listen)h+=`<div class="mic" style="${box(1044,516,1244,716)}"></div>`;
+  if(s.listen){const copy=speechCopy[lang];h+=`<div class="speech-controls" style="${box(290,495,2000,1130)}"><button type="button" data-mic ${(speechAPI||localAudio)?'':'disabled'}>${copy[0]}</button><span role="status">${(speechAPI||localAudio)?copy[6]:copy[3]}</span></div>`;}
   if(s.proc){
    h+=`<div class="ov" data-bx="${[60,222,1200,372]}" style="${box(60,222,1200,372)};background:#edf4fc;flex-direction:column;align-items:flex-start;justify-content:center;gap:${u(14)};padding-left:${u(20)}"><span style="font:700 ${u(64)}/1 Inter,sans-serif;color:#152b42;letter-spacing:${u(-1.5)}">${ui('proc')}</span><span style="font:400 ${u(30)}/1 Inter,sans-serif;color:#5d7790">${ui('procSub')}</span></div>`;
    h+=`<div class="ov" data-bx="${[600,1060,1700,1132]}" style="${box(600,1060,1700,1132)};background:#edf4fc;justify-content:center"><span style="font:400 ${u(40)}/1 Inter,sans-serif;color:#5d7790">${ui('procBody')}</span></div>`;
@@ -182,30 +401,158 @@ function overlays(id){
  }
  return h;
 }
-const smp={};
-function sampler(src){return smp[src]||(smp[src]=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);res(x)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src}))}
-async function paintBg(layer,src){const x=await sampler(src);if(!x)return;
- const px=(a,b)=>{let r=0,g=0,bl=0;for(let k=-2;k<=2;k++){const d=x.getImageData(Math.max(0,Math.min(W-1,a)),Math.max(0,Math.min(H-1,b+k*6)),1,1).data;r+=d[0];g+=d[1];bl+=d[2]}return `rgb(${r/5|0},${g/5|0},${bl/5|0})`};
- layer.querySelectorAll('[data-bx]').forEach(el=>{const[x0,y0,x1,y1]=el.dataset.bx.split(',').map(Number),ym=(y0+y1)/2;el.style.background=`linear-gradient(90deg,${px(x0-3,ym)},${px((x0+x1)/2,y0-4)} 50%,${px(x1+3,ym)})`})}
+// Estimate the local surface color per tile. The median rejects glyphs,
+// icon strokes and JPEG fringes that used to tint whole label backgrounds.
+const surfaceCache=new Map();
+function restoreSurfaces(layer,img){
+ const targets=[...layer.querySelectorAll('[data-bx]')];
+ if(!targets.length||!img.naturalWidth)return;
+ const src=img.getAttribute('src');
+ let pixels;
+ for(const el of targets){
+  const key=src+'|'+el.dataset.bx;
+  if(!surfaceCache.has(key)){
+   if(!pixels){
+    const sample=document.createElement('canvas');sample.width=W;sample.height=H;
+    const ctx=sample.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,W,H);
+    pixels=ctx.getImageData(0,0,W,H).data;
+   }
+   const [left,top,right,bottom]=el.dataset.bx.split(',').map(Number);
+   const tile=document.createElement('canvas');
+   tile.width=Math.max(1,Math.round((right-left)/70));tile.height=Math.max(1,Math.round((bottom-top)/42));
+   const ctx=tile.getContext('2d');
+   const ink=el.querySelector('.tx')?.style.color.match(/\d+/g)?.map(Number);
+   const rank=ink && (ink[0]+2*ink[1]+ink[2])/4>180?12:86;
+   for(let y=0;y<tile.height;y++)for(let x=0;x<tile.width;x++){
+    const colors=[];
+    for(let j=0;j<9;j++)for(let i=0;i<11;i++){
+     const px=Math.min(W-1,Math.max(0,Math.floor(left+(x+(i+.5)/11)*(right-left)/tile.width)));
+     const py=Math.min(H-1,Math.max(0,Math.floor(top+(y+(j+.5)/9)*(bottom-top)/tile.height)));
+     const offset=4*(py*W+px);
+     colors.push([pixels[offset],pixels[offset+1],pixels[offset+2]]);
+    }
+    colors.sort((a,b)=>(a[0]+2*a[1]+a[2])-(b[0]+2*b[1]+b[2]));
+    ctx.fillStyle='rgb('+colors[rank].join(',')+')';ctx.fillRect(x,y,1,1);
+   }
+   surfaceCache.set(key,'url('+tile.toDataURL()+') center/100% 100% no-repeat');
+  }
+  el.style.background=surfaceCache.get(key);
+ }
+}
+function drivingScreen(){
+ const status=tr('Autonomous driving');
+ const distance={ko:'목적지로 이동 중',en:'En route to destination',zh:'正在前往目的地'}[lang];
+ return `<div class="drive-screen"><div class="drive-header">
+   <div class="drive-brand"><i class="drive-shield" aria-hidden="true"></i>Safe Guard</div>
+   <div class="drive-status">${esc(status)}</div></div>
+   <div class="drive-body"><div class="drive-copy"><i class="drive-icon" aria-hidden="true"></i>
+   <h1 class="drive-title">${esc(status)}</h1><div class="drive-distance">${esc(distance)}</div></div></div>
+   <div class="drive-footer">${esc(tr('Navigation active.'))}</div></div>`;
+}
 function textBoxes(id){
+ if(id==='sg01')return drivingScreen();
  if(lang==='en')return '';
- const src=id==='sg25'?'sg07':/^sg2[1-4]$/.test(id)?'sg20':id;
+ const src=(id==='sg25'?'sg07':/^sg2[1-4]$/.test(id)?'sg20':id)+(cxl&&S[id]?.cd?'c':'');
  let rows=I18.screens[src]||[];
  if(id==='sg25')rows=rows.filter(r=>!['Listening...','Tell me which service you need.',"Speak naturally. We're listening."].includes(r[4]));
- return rows.map(([x0,y0,x1,y1,k,al,size,wt,col,ml])=>{const p=6;
+ return rows.map(([x0,y0,x1,y1,k,al,size,wt,col,ml])=>{
+  if(k==='Stop speaking'){x0=973;x1=1360;al='c';}
+  const p=6;
   return `<div class="ov" data-bx="${[x0-p,y0-p,x1+p,y1+p]}" style="${box(x0-p,y0-p,x1+p,y1+p)};background:#edf4fc;padding:0 ${u(p)};justify-content:${al==='c'?'center':al==='r'?'flex-end':'flex-start'}"><span class="tx${ml?' ml':''}" data-fit="${size}" style="font-size:${u(size)};font-weight:${lang==='zh'&&wt>=700?700:wt};color:${col};text-align:${al==='c'?'center':al==='r'?'right':'left'};letter-spacing:${lang==='en'?0:u(-.3)}">${esc(tr(k))}</span></div>`}).join('');
 }
-function fitText(layer){layer.querySelectorAll('.tx[data-fit]').forEach(el=>{let s=+el.dataset.fit,n=0;while(n++<14&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.parentNode.clientHeight+2)){s*=.93;el.style.fontSize=`calc(var(--u)*${s})`}})}
+document.fonts?.ready.then(()=>document.querySelectorAll('.layer').forEach(fitText));
+addEventListener('resize',()=>requestAnimationFrame(()=>document.querySelectorAll('.layer').forEach(fitText)));
+function fitText(layer){layer.querySelectorAll('.tx[data-fit]').forEach(el=>{let s=+el.dataset.fit,n=0;el.style.fontSize=u(s);while(n++<14&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.parentNode.clientHeight+2)){s*=.93;el.style.fontSize=`calc(var(--u)*${s})`}})}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cdLeft=()=>cdStart?Math.max(0,Math.ceil(CD_TOTAL-(performance.now()-cdStart)/1000)):CD_TOTAL;
 
 /* ---------- 화면 전환 ---------- */
-function render(id,quiet){
+// Project the sedan mesh onto the participant display. Only the camera angle changes.
+function mountSedan(canvas) {
+ const ctx = canvas.getContext('2d');
+ if (!ctx) return;
+ const faces = [];
+ function face(points, color) { faces.push({points, color}); }
+ function loft(sections, profile, materials) {
+   const rings = sections.map(([x,width,base,height]) =>
+     profile.map(([side,h]) => [x,base+h*height,side*width]));
+   for(let i=1;i<rings.length;i++) for(let j=0;j<profile.length;j++){
+     const k=(j+1)%profile.length;
+     face([rings[i-1][j],rings[i][j],rings[i][k],rings[i-1][k]], materials[j]);
+   }
+   face([...rings[0]].reverse(),materials[0]);face(rings.at(-1),materials[0]);
+ }
+ const silver=[201,211,219], pearl=[231,235,239], sill=[57,65,73], glass=[45,67,84];
+ const bodyProfile=[[-.8,0],[-.99,.18],[-1,.55],[-.97,.80],[-.84,.99],[-.54,1],[.54,1],[.84,.99],[.97,.80],[1,.55],[.99,.18],[.8,0]];
+ loft([[-2.38,.70,.29,.44],[-2.28,.91,.24,.57],[-1.94,.98,.21,.71],[-1.41,1,.21,.76],[.58,1,.21,.76],[1.51,.98,.21,.67],[2.13,.90,.24,.54],[2.37,.74,.27,.39]],bodyProfile,[sill,silver,silver,pearl,pearl,pearl,pearl,pearl,silver,silver,sill,sill]);
+ const roof=[[-1,0],[-.92,.52],[-.78,.90],[-.62,1],[.62,1],[.78,.90],[.92,.52],[1,0]];
+ loft([[-1.93,.77,.915,.025],[-1.58,.88,.94,.27],[-1.03,.905,.963,.53],[-.63,.91,.973,.61],[.18,.91,.973,.615],[.55,.90,.96,.51],[1.20,.86,.915,.055]],roof,[glass,glass,pearl,[32,46,57],pearl,glass,glass,glass]);
+ for(const side of [-1,1]){
+   face([[-.45,.98,.916*side],[-.37,.98,.916*side],[-.40,1.54,.706*side],[-.48,1.54,.706*side]],[24,35,45]);
+   for(const x of [-1.50,1.48]){
+     const ring=(radius,z,i)=>[x+Math.cos(i*Math.PI/18)*radius,.41+Math.sin(i*Math.PI/18)*radius,z*side];
+     for(let i=0;i<36;i++){
+       const j=i+1;
+       face([ring(.404,.86,i),ring(.404,.86,j),ring(.404,1.026,j),ring(.404,1.026,i)],[30,34,39]);
+       face([ring(.404,1.026,i),ring(.404,1.026,j),ring(.31,1.046,j),ring(.31,1.046,i)],[27,30,34]);
+       face([ring(.31,1.046,i),ring(.31,1.046,j),ring(.278,1.052,j),ring(.278,1.052,i)],silver);
+       face([ring(.278,1.052,i),ring(.278,1.052,j),ring(.075,1.058,j),ring(.075,1.058,i)],i%4===0?[173,185,195]:[44,49,55]);
+     }
+     face(Array.from({length:36},(_,i)=>ring(.077,1.059,i)),silver);
+   }
+   for(const x of [-.99,.32]) face([[x,.845,side*.973],[x+.19,.845,side*.973],[x+.19,.87,side*.965],[x,.87,side*.965]],sill);
+ }
+ face([[-2.39,.652,-.71],[-2.39,.652,.71],[-2.39,.701,.71],[-2.39,.701,-.71]],[245,47,64]);
+ for(const side of [-1,1])face([[2.378,.59,.35*side],[2.378,.59,.72*side],[2.378,.642,.72*side],[2.378,.642,.35*side]],[207,247,255]);
+ // Roof-mounted sensor with a cyan scan band.
+ for(let i=0;i<24;i++)for(const [low,high,r,color] of [[1.59,1.64,.13,sill],[1.64,1.66,.13,[64,176,193]],[1.66,1.705,.115,sill]]){
+   const p=(j,h)=>[-.24+Math.cos(j*Math.PI/12)*r,h,Math.sin(j*Math.PI/12)*r];
+   face([p(i,low),p(i+1,low),p(i+1,high),p(i,high)],color);
+ }
+ let yaw=-2.23, elevation=.34, pointer=null;
+ function draw(){
+   const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+   canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));
+   const w=canvas.width,h=canvas.height, scale=Math.min(w/5.45,h/3.6);
+   const sy=Math.sin(yaw),cy=Math.cos(yaw),se=Math.sin(elevation),ce=Math.cos(elevation);
+   const project=([x,y,z])=>{const depth=x*cy+z*sy;
+     return [w*.5+(x*sy-z*cy)*scale,h*.55-((y-.68)*ce-depth*se)*scale,depth*ce+(y-.68)*se];};
+   ctx.fillStyle='#142a41';ctx.fillRect(0,0,w,h);
+   ctx.beginPath();ctx.ellipse(w*.5,h*.55+.66*scale,2.19*scale,.34*scale,0,0,Math.PI*2);ctx.fillStyle='#102337';ctx.fill();
+   const projected=faces.map(({points,color})=>{
+     const p=points.map(project),a=p[0],b=p[1],c=p[2];
+     const u=b.map((v,i)=>v-a[i]),v=c.map((n,i)=>n-a[i]);
+     const nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];
+     const light=.80+.23*Math.abs((-.28*nx-.86*ny+.42*nz)/(Math.hypot(nx,ny,nz)||1));
+     return {p,depth:p.reduce((n,q)=>n+q[2],0)/p.length,fill:'rgb('+color.map(n=>Math.round(n*light)).join(',')+')'};
+   }).sort((a,b)=>a.depth-b.depth);
+   for(const {p,fill} of projected){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(const q of p.slice(1))ctx.lineTo(q[0],q[1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=fill;ctx.lineWidth=.55;ctx.fill();ctx.stroke();}
+ }
+ canvas.onpointerdown=e=>{e.stopPropagation();if(pointer!==null)return;pointer=e.pointerId;canvas.setPointerCapture(pointer);canvas.focus({preventScroll:true});last=[e.clientX,e.clientY];};
+ let last;
+ canvas.onpointermove=e=>{if(e.pointerId!==pointer)return;const width=canvas.clientWidth||1;
+   yaw+=(e.clientX-last[0])*Math.PI*2/width;elevation=Math.max(.10,Math.min(.84,elevation+(e.clientY-last[1])*2/width));last=[e.clientX,e.clientY];draw();};
+ canvas.onlostpointercapture=()=>{pointer=null;};
+ canvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();yaw+=(e.key==='ArrowRight'?1:-1)*.15;draw();};
+ const observer=new ResizeObserver(draw);observer.observe(canvas);
+ return ()=>observer.disconnect();
+}
+let releaseSedan,shownImg='';
+
+function render(id,quiet,participantSpeech=false){
  const s=S[id];if(!s)return;
  const next=$('#L'+(1-layerIx)),prev=$('#L'+layerIx);
- next.innerHTML=`<img class="base" alt="" src="screens/${s.img}.jpg">${overlays(id)}`;paintBg(next,`screens/${s.img}.jpg`);fitText(next);
+ next.innerHTML=`<img class="base" alt="" src="screens/${imgOf(id)}.jpg">${overlays(id)}`;shownImg=imgOf(id);fitText(next);
+ releaseSedan?.(); releaseSedan=null;
+ if(id==='sg01'){
+   const car=document.createElement('canvas');
+   car.className='sedan';car.tabIndex=0;car.setAttribute('role','group');
+   car.setAttribute('aria-label',{ko:'자동차 360도 보기. 드래그하거나 좌우 방향키로 회전하세요.',en:'Rotate the car by dragging or using arrow keys.',zh:'拖动车辆或使用方向键旋转。'}[lang]);
+   next.append(car);releaseSedan=mountSedan(car);
+ }
+ if(participantSpeech && (speechAPI||localAudio))startRecognition(next.querySelector('[data-mic]'));
  const im=next.querySelector('img');
- const go=()=>{next.classList.add('on');prev.classList.remove('on');layerIx=1-layerIx;setTimeout(()=>{if(!prev.classList.contains('on'))prev.innerHTML=''},260);
+ const go=()=>{if(cur!==id||im!==next.querySelector('img.base'))return;restoreSurfaces(next,im);fitText(next);next.classList.add('on');prev.classList.remove('on');layerIx=1-layerIx;setTimeout(()=>{if(!prev.classList.contains('on'))prev.innerHTML=''},260);
   if(!quiet)requestAnimationFrame(()=>requestAnimationFrame(()=>{shownPerf=performance.now();send({t:'shown',nonce,id,bk,at:new Date().toISOString()})}))};
  if(im.complete&&im.naturalWidth)go();else{im.onload=go;im.onerror=go}
  $('#wait').style.display='none';
@@ -213,26 +560,26 @@ function render(id,quiet){
 /* via: pc(연구자) · tap(참가자 터치) · auto(시간) · voice(음성) */
 function goTo(id,via,target,rt){
  if(!S[id])return;
+ stopRecognition();
  const from=cur;
- if(from&&via!=='pc'&&!['back'].includes(via))hist.push(from);
+ if(from&&from!==id&&via!=='pc'&&!['back'].includes(via))hist.push(from);
  if(hist.length>30)hist.shift();
  clearTimeout(tAuto);
  const s=S[id];
- if(s.cd&&!cdStart)cdStart=performance.now();
- if(['sg01','sg04','sg05','sg06','sg17'].includes(id))cdStart=0;
+ if(s.cd&&!cdStart){cdStart=performance.now();cxl=false}
+ if(['sg01','sg04','sg05','sg06','sg08','sg17','sg26'].includes(id)){cdStart=0;cxl=false}
  if(s.timer)timerStart=performance.now();
- const sameLook=from&&S[from]&&S[from].img===s.img&&s.cd&&S[from].cd;
+ const sameLook=from&&S[from]&&s.cd&&S[from].cd&&shownImg===imgOf(id);
  cur=id;taps=0;nonce=Math.random().toString(36).slice(2);
- if(sameLook){shownPerf=performance.now();send({t:'shown',nonce,id,bk,at:new Date().toISOString()})}else render(id);
+ if(sameLook){shownPerf=performance.now();send({t:'shown',nonce,id,bk,at:new Date().toISOString()})}else render(id,false,id==='sg07'&&via==='tap'&&S[from]?.hot?.some(h=>h[5]==='speak'));
  if(s.auto)tAuto=setTimeout(()=>goTo(s.auto[1],'auto'),s.auto[0]);
- if(id==='sg07'&&!pendingVoice)tAuto=setTimeout(()=>{if(cur==='sg07')goTo(speakFrom||'sg13','auto','listen timeout')},12000);
  if(via!=='pc')send({t:'nav',from,to:id,via,target:target||'',rt:rt??null,bk,nonce,at:new Date().toISOString()});
 }
-function blank(){cur=null;clearTimeout(tAuto);cdStart=0;$('#L0').classList.remove('on');$('#L1').classList.remove('on');$('#wait').style.display='flex'}
+function blank(){stopRecognition();releaseSedan?.();releaseSedan=null;cur=null;clearTimeout(tAuto);cdStart=0;cxl=false;$('#L0').classList.remove('on');$('#L1').classList.remove('on');$('#wait').style.display='flex'}
 function act(go,label,rt){
  if(go==='back')return goTo(hist.pop()||'sg13','tap',label,rt);
  if(go==='speak'){speakFrom=cur;return goTo('sg07','tap',label,rt)}
- if(go==='cancel'){cdStart=0;return goTo('sg06','tap',label,rt)}
+ if(go==='cancel'){cxl=true;return goTo(cur,'tap',label,rt)}
  if(go==='demo-voice')return voice({text:'Contact my insurer.',go:'sg09'});
  if(go.startsWith('via:'))return processing(go.slice(4),'tap',label,rt);
  goTo(go,'tap',label,rt);
@@ -240,9 +587,10 @@ function act(go,label,rt){
 function processing(target,via,label,rt){pendingVoice=pendingVoice||{text:tr(label)};goTo('sg25',via,label,rt);clearTimeout(tAuto);tAuto=setTimeout(()=>{pendingVoice=null;goTo(target,'auto')},1300)}
 /* 연구자가 고른 음성(오즈의 마법사 방식) */
 function voice(m){
+ stopRecognition();
  const ctx=S[cur]||{};let target=m.go;
  if(target==='yes'||target==='no'){target=(ctx.voice||{})[target]||(S[speakFrom]?.voice||{})[target];if(!target)target='retry'}
- if(target==='cancel')target=CD.has(cur)||cur==='sg03'||cdStart?'sg06':'retry';
+ if(target==='cancel'){const from=S[cur]?.cd?cur:S[speakFrom]?.cd?speakFrom:null;target=from||cdStart?'cxl':'retry'}
  const run=()=>{
   pendingVoice={text:m.text};
   const say=document.querySelector('.layer.on [data-say]'),wv=document.querySelector('.layer.on [data-wave]');
@@ -250,7 +598,8 @@ function voice(m){
   const said=(SAY[m.go]||{})[lang]||m.text;pendingVoice={text:said};let i=0;const full=lang==='zh'?`“${said}”`:`“${said}”`;clearTimeout(tAuto);
   const tick=()=>{if(cur!=='sg07')return;if(say)say.textContent=full.slice(0,++i);if(i<full.length)tAuto=setTimeout(tick,38);else tAuto=setTimeout(()=>{
    if(target==='retry'){pendingVoice=null;if(say)say.textContent=ui('sorry');tAuto=setTimeout(()=>{if(cur==='sg07'&&say)say.textContent='…'},1800);return}
-   if(target==='cancel'||target==='sg06'){pendingVoice=null;cdStart=0;goTo('sg06','voice',m.text);return}
+   if(target==='cxl'){pendingVoice=null;cxl=true;const back=S[speakFrom]?.cd?(CD.has(speakFrom)?band(cdLeft()):speakFrom):band(cdLeft());goTo(back,'voice',m.text);return}
+   if(target==='sg06'){pendingVoice=null;cdStart=0;goTo('sg06','voice',m.text);return}
    if(['sg01','sg05','sg15','sg16','sg14'].includes(target)){pendingVoice=null;goTo(target,'voice',m.text);return}
    processing(target,'voice',m.text)},650)};
   tick();
@@ -261,26 +610,39 @@ function voice(m){
 setInterval(()=>{
  if(!cur)return;
  if(cdStart){const r=cdLeft();document.querySelectorAll('.layer.on [data-cd]').forEach(e=>e.textContent=r);
-  if(CD.has(cur)){if(r<=0){cdStart=0;goTo('sg17','auto','countdown 0')}else if(band(r)!==cur)goTo(band(r),'auto','countdown')}
-  else if(cur==='sg03'&&r<=0){cdStart=0;goTo('sg17','auto','countdown 0')}}
+  if(CD.has(cur)){if(r<=0){if(!cxl){cdStart=0;goTo('sg17','auto','countdown 0')}}else if(band(r)!==cur)goTo(band(r),'auto','countdown')}
+  else if(cur==='sg03'&&r<=0&&!cxl){cdStart=0;goTo('sg17','auto','countdown 0')}}
  if(S[cur]&&S[cur].timer){const s=Math.floor((performance.now()-timerStart)/1000);document.querySelectorAll('.layer.on [data-timer]').forEach(e=>e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))}
 },250);
 
 /* ---------- 터치 ---------- */
 let corner=null;
 $('#stage').addEventListener('pointerdown',e=>{
+  if(e.target.closest('.speech-controls,[data-speak]'))return;
   e.preventDefault();
  if(e.clientX<90&&e.clientY<90){clearTimeout(corner);corner=setTimeout(()=>{if(demo){blank();goTo('sg01','pc')}},1500)}
  if(!cur)return;
  const r=$('#frame').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  if(x<0||x>1||y<0||y>1)return;
  const rt=Math.round(performance.now()-shownPerf),px=x*W,py=y*H;
- const hit=(S[cur].hot||[]).find(h=>px>=h[1]&&px<=h[3]&&py>=h[2]&&py<=h[4]);
+ const hit=hotOf(cur).find(h=>px>=h[1]&&px<=h[3]&&py>=h[2]&&py<=h[4]);
  taps++;
  send({t:'tap',nonce,id:cur,bk,rt,x:+x.toFixed(4),y:+y.toFixed(4),h:hit?hit[0]:'',n:taps,at:new Date().toISOString()});
  if(hit){const p=$('#press');p.setAttribute('style',box(hit[1],hit[2],hit[3],hit[4]));p.classList.add('on');
   setTimeout(()=>{p.classList.remove('on');act(hit[5],hit[0],rt)},130)}
 },{passive:false});
+$('#stage').addEventListener('click',e=>{
+ if(e.target.closest('[data-speak]')){
+  const hit=S[cur]?.hot?.find(h=>h[5]==='speak');if(!hit)return;
+  const rt=Math.round(performance.now()-shownPerf);
+  const bounds=$('#frame').getBoundingClientRect();
+  const x=e.detail?(e.clientX-bounds.left)/bounds.width:(hit[1]+hit[3])/(2*W);
+  const y=e.detail?(e.clientY-bounds.top)/bounds.height:(hit[2]+hit[4])/(2*H);
+  send({t:'tap',nonce,id:cur,bk,rt,x:+x.toFixed(4),y:+y.toFixed(4),h:hit[0],n:++taps,at:new Date().toISOString()});
+  act(hit[5],hit[0],rt);return;
+ }
+ const b=e.target.closest('[data-mic]');if(b)startRecognition(b);});
+addEventListener('pagehide',stopRecognition);
 addEventListener('pointerup',()=>clearTimeout(corner));
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
@@ -290,8 +652,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function setDot(ok){$('#st').className=ok?'ok':''}
 let afterLang=null,asked=false;
 function askLang(then){if(then)then()}
-function markLang(){pairText();document.querySelectorAll('#lsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang))}
-function switchLang(l,via){if(!['en','ko','zh'].includes(l)||l===lang)return;lang=l;document.documentElement.lang=l;$('#wait').textContent=ui('wait');try{localStorage.setItem('sghmi.tab.lang',l)}catch(x){}markLang();
+function markLang(){pairText();updateSpeechSetup();document.querySelectorAll('#lsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang))}
+function switchLang(l,via){if(!['en','ko','zh'].includes(l)||l===lang)return;stopRecognition();lang=l;document.documentElement.lang=l;$('#wait').textContent=ui('wait');try{localStorage.setItem('sghmi.tab.lang',l)}catch(x){}markLang();
  send({t:'lang',lang:l,via:via||'participant',screen:cur||'',at:new Date().toISOString()});if(cur)render(cur,true)}
 $('#lsw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)switchLang(b.dataset.l,'participant')});
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;document.documentElement.lang=lang;
@@ -300,7 +662,7 @@ $('#lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');
 function enter(){$('#pair').style.display='none';$('#stage').classList.add('on');fit();wake();try{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el)}catch(e){}}
 function onData(m){
  if(!m||typeof m!=='object')return;
- if(m.t==='show'){bk=m.bk||bk;if(m.id&&S[m.id]){if(S[m.id].cd&&!CD.has(cur)&&cur!=='sg03')cdStart=performance.now();goTo(m.id,'pc')}else blank()}
+ if(m.t==='show'){bk=m.bk||bk;if(m.id&&S[m.id]){if(S[m.id].cd&&!CD.has(cur)&&cur!=='sg03'){cdStart=performance.now();cxl=false}goTo(m.id,'pc')}else blank()}
  else if(m.t==='blank')blank();
  else if(m.t==='voice')voice(m);
  else if(m.t==='ping')send({t:'pong',n:m.n});
@@ -331,7 +693,7 @@ function connect(c,silent){
 $('#go').addEventListener('click',()=>connect($('#code').value));
 $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')connect($('#code').value)});
 /* 주소 끝에 #preview=sg07 처럼 붙이면 그 화면을 바로 미리봐요. &lang=zh|en|ko 로 언어를 고정할 수 있어요 */
-function demoSetup(){demo=true;S.sg01.hot=[['Simulate collision',0,0,W,H,'sg02']];if(!S.sg07.hot.some(x=>x[5]==='demo-voice'))S.sg07.hot=[...S.sg07.hot,['Demo: say something',300,480,1990,1120,'demo-voice']]}
+function demoSetup(){demo=true;S.sg01.hot=[['Simulate collision',0,0,W,H,'sg02']];}
 function setLang(l){lang=l;document.documentElement.lang=l;$('#wait').textContent=ui('wait');markLang()}
 document.documentElement.lang=lang;markLang();$('#wait').textContent=ui('wait');
 {const m=location.hash.match(/preview=(sg\d\d)/),lm=location.hash.match(/lang=(en|ko|zh)/);
